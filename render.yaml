@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: osaka-english-concierge
+    runtime: python
+    plan: free
+    buildCommand: "echo no dependencies"
+    startCommand: "python3 server.py"
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: INFERENCE_PROVIDER
+        value: chutes
+      - key: CHUTES_API_KEY
+        sync: false
