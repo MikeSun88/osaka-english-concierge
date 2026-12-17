@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:20,000
+Osaka gets millions of foreign tourists. But most small shops post only in Japanese — so tourists scroll past, and standing in front of a Japanese menu, they can't order with confidence.
+
+2
+00:00:20,000 --> 00:00:35,000
+Osaka English Concierge fixes both sides. The AI runs on Bittensor Subnet 64 — Chutes — where independent miners serve open models. Live subnet inference.
+
+3
+00:00:35,000 --> 00:01:20,000
+A shop owner pastes their Japanese caption — today's takoyaki, 600 yen. One tap… and here's a natural English Instagram post. Price kept exact, hashtags ready. Copy, paste, publish.
+
+4
+00:01:20,000 --> 00:02:00,000
+Now the tourist side. Paste the menu, ask in English: "What should I order? Is anything spicy?" The concierge answers only from what the menu actually says — never inventing prices or allergens.
+
+5
+00:02:00,000 --> 00:02:30,000
+Why decentralized inference? Open models, pay-per-token pricing, no subscription, privacy-respecting TEE options — a caption costs a fraction of a cent. Built with Bittensor. Thank you.
