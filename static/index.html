@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osaka English Concierge — Bittensor SN64</title>
+<meta name="description" content="Japanese shop posts become natural English. Tourist menu questions get clear answers. AI on Bittensor Subnet 64 decentralized inference.">
+<style>
+  :root { --navy:#0e1a2b; --gold:#e8b64c; --bg:#f7f4ee; --card:#fff; --ink:#1c2733;
+          --muted:#5a6a78; --line:#d5dce2; --err:#b3261e; --ok:#146c2e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+         background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; }
+  header { background:var(--navy); color:#fff; padding:30px 18px 24px; text-align:center; }
+  header .castle { font-size:44px; line-height:1; }
+  header h1 { margin:8px 0 6px; font-size:clamp(24px,6vw,32px); }
+  header p { margin:0 auto; opacity:.88; max-width:560px; font-size:15px; line-height:1.5; }
+  .badge { display:inline-block; margin-top:14px; padding:6px 14px; border-radius:999px;
+           background:var(--gold); color:var(--navy); font-weight:700; font-size:13px; }
+  .badge.live { background:#2e9e57; color:#fff; }
+  .how { display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+         max-width:860px; margin:16px auto 0; padding:0 16px; }
+  .how div { background:var(--card); border-radius:999px; padding:8px 14px;
+             font-size:13px; font-weight:600; box-shadow:0 1px 5px rgba(0,0,0,.06); }
+  main { max-width:860px; margin:18px auto; padding:0 14px 44px; display:grid; gap:18px; }
+  section { background:var(--card); border-radius:16px; padding:20px 18px;
+            box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  h2 { margin:0 0 4px; font-size:20px; }
+  .sub { margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.5; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
+  .chip { border:1.5px solid var(--gold); background:#fdf6e3; color:var(--ink);
+          padding:9px 14px; border-radius:999px; font:inherit; font-size:14px;
+          font-weight:600; cursor:pointer; min-height:44px; }
+  .chip:active { background:var(--gold); }
+  label { display:block; font-size:13px; font-weight:700; margin:10px 0 5px; }
+  textarea, input { width:100%; padding:13px; border:1.5px solid var(--line);
+                    border-radius:12px; font:inherit; font-size:16px; background:#fff; }
+  textarea { min-height:92px; resize:vertical; line-height:1.55; }
+  textarea:focus, input:focus { outline:2px solid var(--gold); border-color:var(--gold); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  button.go { background:var(--navy); color:#fff; border:0; padding:14px 22px;
+              border-radius:12px; font:inherit; font-weight:700; font-size:16px;
+              cursor:pointer; min-height:50px; flex:1 1 200px; }
+  button.go:disabled { opacity:.55; }
+  button.copy { background:#fff; color:var(--navy); border:1.5px solid var(--navy);
+                padding:12px 16px; border-radius:12px; font:inherit; font-weight:700;
+                cursor:pointer; min-height:50px; display:none; }
+  .out { white-space:pre-wrap; word-break:break-word; background:#fbf9f4;
+         border:1.5px dashed #d9c48f; border-radius:12px; padding:15px;
+         margin-top:14px; display:none; line-height:1.6; font-size:15px; }
+  .out.error { border-color:var(--err); background:#fdf1f0; color:var(--err); }
+  .meta { font-size:12.5px; color:#7a8794; margin-top:8px; min-height:16px; }
+  .count { font-size:12px; color:#93a2ae; text-align:right; margin-top:4px; }
+  .spin { display:inline-block; width:15px; height:15px; border:2.5px solid #fff;
+          border-top-color:transparent; border-radius:50%; vertical-align:-2px;
+          margin-right:8px; animation:sp .7s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  footer { text-align:center; color:#7a8794; font-size:13px; padding:0 16px 30px; line-height:1.6; }
+  @media (max-width:520px) { section { padding:17px 14px; } button.go { flex-basis:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="castle" aria-hidden="true">🏯</div>
+  <h1>Osaka English Concierge</h1>
+  <p>Small Osaka shops post in Japanese — tourists scroll past.
+     This turns shop posts into natural English, and answers tourist
+     menu questions in clear English.</p>
+  <span class="badge" id="providerBadge">checking inference provider…</span>
+</header>
+
+<div class="how" aria-label="How it works">
+  <div>1️⃣ Paste Japanese</div><div>2️⃣ AI on Bittensor SN64</div><div>3️⃣ Post in English</div>
+</div>
+
+<main>
+  <section>
+    <h2>📸 For shop owners — English Instagram post</h2>
+    <p class="sub">Paste your Japanese caption, or tap a sample. You get a
+       ready-to-post English version with hashtags. Prices and times are kept exact.</p>
+    <div class="chips" id="capChips"></div>
+    <label for="jp">Your Japanese caption</label>
+    <textarea id="jp" maxlength="2000" placeholder="例：本日限定！焼きたてたこ焼き 8個 ¥600🐙"></textarea>
+    <div class="count" id="jpCount"></div>
+    <div class="row">
+      <button class="go" id="capBtn">✨ Make English post</button>
+      <button class="copy" id="capCopy">📋 Copy</button>
+    </div>
+    <div class="out" id="capOut" role="status"></div>
+    <div class="meta" id="capMeta"></div>
+  </section>
+
+  <section>
+    <h2>🧭 For tourists — ask about a menu</h2>
+    <p class="sub">Paste menu text (Japanese is fine), or tap a sample.
+       Then ask in English. Answers only use what the menu actually says.</p>
+    <div class="chips" id="menuChips"></div>
+    <label for="menu">Menu text</label>
+    <textarea id="menu" maxlength="4000" placeholder="メニューのテキストを貼ってください"></textarea>
+    <label for="q">Your question (English)</label>
+    <input id="q" maxlength="500" placeholder="What should I order? Is anything spicy?">
+    <div class="row">
+      <button class="go" id="menuBtn">💬 Ask concierge</button>
+      <button class="copy" id="menuCopy">📋 Copy</button>
+    </div>
+    <div class="out" id="menuOut" role="status"></div>
+    <div class="meta" id="menuMeta"></div>
+  </section>
+</main>
+
+<footer>
+  AI inference on <strong>Bittensor Subnet 64 (Chutes)</strong> — decentralized,
+  open models, pay-per-token, no central vendor lock-in.<br>
+  Built for Osaka shops · HackQuest Bittensor Hackathon · Track 3
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let lastText = { cap: "", menu: "" };
+
+function friendlyError(e) {
+  if (e.name === "AbortError") return "That took too long — please tap again.";
+  if (e instanceof TypeError) return "Can't reach the app server. Check your connection and tap again.";
+  return e.message || "Something went wrong — please tap again.";
+}
+
+async function call(path, payload, outEl, metaEl, btn, copyBtn, slot, busyLabel) {
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>' + busyLabel;
+  outEl.style.display = "block"; outEl.classList.remove("error");
+  outEl.textContent = "Thinking…"; metaEl.textContent = "";
+  copyBtn.style.display = "none";
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 75000);
+  try {
+    const r = await fetch(path, { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload), signal: ctrl.signal });
+    let d = {};
+    try { d = await r.json(); } catch (_) { /* non-JSON error page */ }
+    if (!r.ok) throw new Error(d.error || ("Server error " + r.status + " — please tap again."));
+    outEl.textContent = d.text;
+    lastText[slot] = d.text;
+    copyBtn.style.display = "inline-block";
+    metaEl.textContent = d.provider === "mock"
+      ? "⚠️ MOCK MODE — demo stub, no subnet call yet · model: " + d.model
+      : "● Live Bittensor SN64 inference · model: " + d.model +
+        (d.usage && d.usage.total_tokens ? " · " + d.usage.total_tokens + " tokens" : "");
+  } catch (e) {
+    outEl.classList.add("error");
+    outEl.textContent = "🙏 " + friendlyError(e);
+  } finally {
+    clearTimeout(timer);
+    btn.disabled = false; btn.innerHTML = original;
+  }
+}
+
+function wireCopy(btn, slot) {
+  btn.onclick = async () => {
+    try { await navigator.clipboard.writeText(lastText[slot]); btn.textContent = "✅ Copied"; }
+    catch (_) { btn.textContent = "Select text to copy"; }
+    setTimeout(() => btn.textContent = "📋 Copy", 1800);
+  };
+}
+wireCopy($("capCopy"), "cap"); wireCopy($("menuCopy"), "menu");
+
+$("capBtn").onclick = () => {
+  if (!$("jp").value.trim()) {
+    const o = $("capOut"); o.style.display = "block"; o.classList.add("error");
+    o.textContent = "🙏 Please paste a Japanese caption first — or tap a sample above.";
+    $("jp").focus(); return;
+  }
+  call("/api/caption", { japanese: $("jp").value }, $("capOut"), $("capMeta"),
+       $("capBtn"), $("capCopy"), "cap", "Writing your post…");
+};
+$("menuBtn").onclick = () => {
+  const o = $("menuOut");
+  if (!$("menu").value.trim() || !$("q").value.trim()) {
+    o.style.display = "block"; o.classList.add("error");
+    o.textContent = !$("menu").value.trim()
+      ? "🙏 Please paste the menu text first — or tap a sample above."
+      : "🙏 Please type your question in English, e.g. “What should I order?”";
+    ($("menu").value.trim() ? $("q") : $("menu")).focus(); return;
+  }
+  call("/api/menu", { question: $("q").value, menu: $("menu").value },
+       o, $("menuMeta"), $("menuBtn"), $("menuCopy"), "menu", "Asking the concierge…");
+};
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") $("menuBtn").click(); });
+
+const updateCount = () => $("jpCount").textContent = $("jp").value.length + " / 2000";
+$("jp").addEventListener("input", updateCount); updateCount();
+
+fetch("/api/health").then(r => r.json()).then(d => {
+  const b = $("providerBadge");
+  if (d.provider === "mock") {
+    b.textContent = "⚠️ MOCK MODE — demo only, no subnet call yet";
+  } else {
+    b.textContent = "● LIVE · Bittensor SN64 · " + d.model;
+    b.classList.add("live");
+  }
+}).catch(() => $("providerBadge").textContent = "provider unknown — is the server running?");
+
+fetch("/api/samples").then(r => r.json()).then(d => {
+  d.captions.forEach(s => {
+    const c = document.createElement("button");
+    c.className = "chip"; c.textContent = s.label;
+    c.onclick = () => { $("jp").value = s.japanese; updateCount(); $("capBtn").click(); };
+    $("capChips").appendChild(c);
+  });
+  d.menus.forEach(s => {
+    const c = document.createElement("button");
+    c.className = "chip"; c.textContent = s.label;
+    c.onclick = () => { $("menu").value = s.menu; $("q").value = s.question; $("menuBtn").click(); };
+    $("menuChips").appendChild(c);
+  });
+  // Pre-fill first samples so the page never looks empty.
+  if (d.captions[0]) { $("jp").value = d.captions[0].japanese; updateCount(); }
+  if (d.menus[0]) { $("menu").value = d.menus[0].menu; $("q").value = d.menus[0].question; }
+}).catch(() => { /* samples are a nicety; manual paste still works */ });
+</script>
+</body>
+</html>
